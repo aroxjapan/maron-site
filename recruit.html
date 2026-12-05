@@ -58,12 +58,14 @@
 <a class="tel" href="tel:0476502642" style="color:var(--kuri)">0476-50-2642</a><p class="note">受付 9:00〜18:00</p>
 <dl class="co" style="color:var(--ink)"><dt>メール</dt><dd><a href="mailto:info.arox.japan.hd@gmail.com">info.arox.japan.hd@gmail.com</a></dd><dt>運営</dt><dd>AROXジャパン合同会社</dd></dl></div>
 </div></section>
-<script>{const F={};const f=document.getElementById('rform');
+<script>{const F={"action": "https://docs.google.com/forms/d/e/1FAIpQLSencjBsWHPuc5koF8h76uePf6J3TwlLTKhP9fnb8vgOb2JI_w/formResponse", "kind": "entry.1534470856", "name": "entry.319972612", "tel": "entry.1742727777", "body": "entry.1224390899"};const f=document.getElementById('rform');
 f.addEventListener('submit',async ev=>{ev.preventDefault();const d=new FormData(f),err=document.getElementById('r-err');
 if(!d.get('name').trim()){err.textContent='お名前を入力してください。';return}
 if(!d.get('tel').trim()){err.textContent='電話番号を入力してください。';return}
 err.textContent='';
-if(F.action){const b=new URLSearchParams();for(const[k,v]of d.entries()){if(F.fields&&F.fields[k])b.append(F.fields[k],v)}
+if(F.action){const L={kind:'ご用件',name:'お名前',kana:'ふりがな',age:'年齢',tel:'電話番号',mail:'メール',addr:'お住まい',shift:'希望勤務帯',days:'勤務日数',qual:'資格',exp:'経験',start:'開始時期',msg:'志望動機・質問'};const lines=[];for(const k in L){const v=d.getAll(k).join('、');if(v)lines.push(L[k]+'：'+v)}
+const b=new URLSearchParams();b.append(F.kind,'【職員応募】'+(d.get('kind')||''));b.append(F.name,d.get('name'));b.append(F.tel,d.get('tel')||'');b.append(F.body,lines.join('
+'));
 try{await fetch(F.action,{method:'POST',mode:'no-cors',body:b})}catch(_){err.textContent='送信できませんでした。お手数ですがお電話でご連絡ください。';return}}
 f.style.display='none';const dn=document.getElementById('rdone');dn.style.display='block';if(!F.action)dn.insertAdjacentHTML('beforeend','<p class="note">（プレビューのため、実際には送信されていません）</p>');dn.scrollIntoView({block:'center'})});}</script></main>
 <footer><div class="wrap">

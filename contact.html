@@ -43,13 +43,15 @@
 <a class="tel" href="tel:0476502642" style="color:var(--kuri)">0476-50-2642</a><p class="note">受付 9:00〜18:00</p>
 <dl class="co" style="color:var(--ink)"><dt>メール</dt><dd><a href="mailto:info.arox.japan.hd@gmail.com">info.arox.japan.hd@gmail.com</a></dd><dt>FAX</dt><dd>050-3457-9531</dd><dt>所在地</dt><dd>〒270-1318 千葉県印西市小林3357-11</dd><dt>運営</dt><dd>AROXジャパン合同会社</dd></dl></div>
 </div></section>
-<script>{const F={};const f=document.getElementById('cform');
+<script>{const F={"action": "https://docs.google.com/forms/d/e/1FAIpQLSencjBsWHPuc5koF8h76uePf6J3TwlLTKhP9fnb8vgOb2JI_w/formResponse", "kind": "entry.1534470856", "name": "entry.319972612", "tel": "entry.1742727777", "body": "entry.1224390899"};const f=document.getElementById('cform');
 try{const h=new URLSearchParams(location.search).get('home');if(h){const m={gh1:'第1',gh2:'第2',gh3:'第3',gh4:'第4',gh5:'第5'}[h];if(m)document.getElementById('f-home').value=m}}catch(_){}
 f.addEventListener('submit',async ev=>{ev.preventDefault();const d=new FormData(f),err=document.getElementById('f-err');
 if(!d.get('name').trim()){err.textContent='お名前を入力してください。';return}
 if(!d.get('tel').trim()&&!d.get('mail').trim()){err.textContent='電話番号かメールアドレスのどちらかを入力してください。';return}
 err.textContent='';
-if(F.action){const b=new URLSearchParams();for(const[k,v]of d.entries()){if(F.fields[k])b.append(F.fields[k],v)}
+if(F.action){const L={kind:'ご用件',name:'お名前',rel:'ご関係',tel:'電話番号',mail:'メール',home:'気になるホーム',date:'希望日時',msg:'ご質問・ご要望'};const lines=[];for(const k in L){const v=d.getAll(k).join('、');if(v)lines.push(L[k]+'：'+v)}
+const b=new URLSearchParams();b.append(F.kind,'【お問い合わせ】'+(d.get('kind')||''));b.append(F.name,d.get('name'));b.append(F.tel,d.get('tel')||'');b.append(F.body,lines.join('
+'));
 try{await fetch(F.action,{method:'POST',mode:'no-cors',body:b})}catch(_){err.textContent='送信できませんでした。お手数ですがお電話でご連絡ください。';return}}
 f.style.display='none';const dn=document.getElementById('done');dn.style.display='block';if(!F.action)dn.insertAdjacentHTML('beforeend','<p class="note">（プレビューのため、実際には送信されていません）</p>');dn.scrollIntoView({block:'center'})});}</script></main>
 <footer><div class="wrap">
