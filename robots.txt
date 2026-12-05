@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maron.aroxjapan.com/sitemap.xml
