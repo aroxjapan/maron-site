@@ -140,10 +140,14 @@ def build():
            ("たばこは吸えますか？", "基本的には屋外になりますが、ホームによってルールが異なりますのでご相談ください。"),
            ("門限はありますか？", "基本は22時ですが、ホームによって若干ルールが異なります。遅くなるときは事前にご連絡ください。"),
            ("見学や体験利用はできますか？", "はい。見学だけ、食事だけ、1泊だけの体験利用など、どんなご要望にも対応します。お気軽にご相談ください。")]
-    HERO = [("gh5-living.jpg","明るい光が入る第5グループホームのリビング"),("gh4-living.jpg","広々とした第4グループホームのリビング"),
-            ("gh3-dining.jpg","第3グループホームのダイニング"),("gh2-ext.jpg","第2グループホームの外観"),
-            ("gh3-ext.jpg","第3グループホームの外観"),("gh1-garden.jpg","第1グループホームの家庭菜園"),
-            ("gh5-ext.jpg","第5グループホームの外観"),("gh4-ext.jpg","第4グループホームの外観"),("gh2-room1.jpg","日当たりの良い第2グループホームの居室")]
+    HERO = [("gh5-living.jpg","明るい光が入る第5グループホームのリビング"),
+            ("blog/2026-07-09-birthday-july-04.jpg","お誕生日会でケーキを囲んで"),
+            ("blog/2024-06-16-bbq-08.jpg","公園でのバーベキュー大会"),
+            ("blog/2025-09-29-bowling-07.jpg","ボウリング大会のあとの食事"),
+            ("gh4-living.jpg","広々とした第4グループホームのリビング"),
+            ("blog/2024-06-20-birthday-june-01.jpg","みんなでお祝いしたお誕生日会"),
+            ("blog/2025-09-29-bowling-08.jpg","ボウリング大会のあとにひと休み"),
+            ("gh1-garden.jpg","第1グループホームの家庭菜園")]
     body = f"""
 <section class="hero"><div class="wrap"><div class="hero-card">
 <div class="hero-slides" id="hslides">{''.join(f'<img src="img/{f}" alt="{e(a)}"{" class=on fetchpriority=high" if i==0 else " loading=lazy"}>' for i,(f,a) in enumerate(HERO))}</div>
@@ -224,7 +228,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{{con
 <section class="band soft"><div class="wrap two" style="align-items:center">
 <div><h2>世話人さん（職員）募集中</h2><p>利用者さんの毎日の暮らしを、一緒に支えてくれる仲間を募集しています。勤務日数・時間帯はご相談に応じます。<b>未経験でも応募できます。</b></p>
 <a class="btn" href="recruit.html">募集内容・応募フォーム</a></div>
-<img src="img/blog/2026-05-10-bbq-05.jpg" alt="スタッフと利用者さんのバーベキュー" style="border-radius:var(--r);width:100%;aspect-ratio:16/9;object-fit:cover" loading="lazy"></div></section>
 {contact_band()}
 """
     w("index.html", page("まろんグループホーム｜千葉県印西市の障がい者グループホーム",
