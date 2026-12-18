@@ -20,13 +20,19 @@
 </nav></div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="hero-card">
-<img src="img/gh5-living.jpg" alt="明るい光が入るグループホームのリビング" fetchpriority="high">
+<div class="hero-slides" id="hslides"><img src="img/gh5-living.jpg" alt="明るい光が入る第5グループホームのリビング" class=on fetchpriority=high><img src="img/gh4-living.jpg" alt="広々とした第4グループホームのリビング" loading=lazy><img src="img/gh3-dining.jpg" alt="第3グループホームのダイニング" loading=lazy><img src="img/gh2-ext.jpg" alt="第2グループホームの外観" loading=lazy><img src="img/gh3-ext.jpg" alt="第3グループホームの外観" loading=lazy><img src="img/gh1-garden.jpg" alt="第1グループホームの家庭菜園" loading=lazy><img src="img/gh5-ext.jpg" alt="第5グループホームの外観" loading=lazy><img src="img/gh4-ext.jpg" alt="第4グループホームの外観" loading=lazy><img src="img/gh2-room1.jpg" alt="日当たりの良い第2グループホームの居室" loading=lazy></div>
+<div class="hero-dots" id="hdots" aria-hidden="true"></div>
 <div class="hero-dog"><img class="mlogo" src="img/maron.png" alt="" width="78" height="96" style="display:inline-block;width:78px!important;height:96px!important;object-fit:contain!important;opacity:1!important;aspect-ratio:auto!important"></div><div class="hero-txt"><h1>ただいま、と言える家。</h1>
 <p>千葉県印西市の障がい者グループホーム。一軒家で少人数、365日スタッフがいる、あたたかい暮らしの場です。</p>
 <div class="btns"><a class="btn" href="contact.html">見学・体験を申し込む</a><a class="btn ghost" href="#homes" style="background:rgba(255,255,255,.92)">ホームを見る</a><a class="btn brown" href="recruit.html">職員に応募する（未経験OK）</a></div></div>
 </div>
 <ul class="chips"><li>印西市内に5棟・定員33名</li><li>365日スタッフ常駐</li><li>見学・1泊体験OK</li><li>空き：第4（空き予定）</li></ul>
 </div></section>
+<script>{const w=document.getElementById('hslides'),im=[...w.querySelectorAll('img')],d=document.getElementById('hdots');if(im.length>1){
+const o=im.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+let k=0;const show=n=>{k=(n+o.length)%o.length;const t=im[o[k]];t.loading='eager';im.forEach(x=>x.classList.toggle('on',x===t));[...d.children].forEach((b,i)=>b.classList.toggle('on',i===k))};
+o.forEach((_,i)=>{const b=document.createElement('span');d.appendChild(b)});im.forEach(x=>x.style.transition='none');show(0);requestAnimationFrame(()=>requestAnimationFrame(()=>im.forEach(x=>x.style.transition='')));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const nx=im[o[(k+1)%o.length]];nx.loading='eager';if(nx.complete)show(k+1);else nx.addEventListener('load',()=>show(k+1),{once:true})},5000)}}</script>
 
 <section class="band" id="blog"><div class="wrap">
 <div class="sec-head"><h2>まろんの毎日</h2><div class="rail-nav" data-rail="postRail"><button type="button" data-d="0" aria-label="前へ">‹</button><button type="button" data-d="1" aria-label="次へ">›</button></div></div>

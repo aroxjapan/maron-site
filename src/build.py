@@ -140,15 +140,25 @@ def build():
            ("たばこは吸えますか？", "基本的には屋外になりますが、ホームによってルールが異なりますのでご相談ください。"),
            ("門限はありますか？", "基本は22時ですが、ホームによって若干ルールが異なります。遅くなるときは事前にご連絡ください。"),
            ("見学や体験利用はできますか？", "はい。見学だけ、食事だけ、1泊だけの体験利用など、どんなご要望にも対応します。お気軽にご相談ください。")]
+    HERO = [("gh5-living.jpg","明るい光が入る第5グループホームのリビング"),("gh4-living.jpg","広々とした第4グループホームのリビング"),
+            ("gh3-dining.jpg","第3グループホームのダイニング"),("gh2-ext.jpg","第2グループホームの外観"),
+            ("gh3-ext.jpg","第3グループホームの外観"),("gh1-garden.jpg","第1グループホームの家庭菜園"),
+            ("gh5-ext.jpg","第5グループホームの外観"),("gh4-ext.jpg","第4グループホームの外観"),("gh2-room1.jpg","日当たりの良い第2グループホームの居室")]
     body = f"""
 <section class="hero"><div class="wrap"><div class="hero-card">
-<img src="img/gh5-living.jpg" alt="明るい光が入るグループホームのリビング" fetchpriority="high">
+<div class="hero-slides" id="hslides">{''.join(f'<img src="img/{f}" alt="{e(a)}"{" class=on fetchpriority=high" if i==0 else " loading=lazy"}>' for i,(f,a) in enumerate(HERO))}</div>
+<div class="hero-dots" id="hdots" aria-hidden="true"></div>
 <div class="hero-dog">{logo('',96)}</div><div class="hero-txt"><h1>ただいま、と言える家。</h1>
 <p>千葉県印西市の障がい者グループホーム。一軒家で少人数、365日スタッフがいる、あたたかい暮らしの場です。</p>
 <div class="btns"><a class="btn" href="contact.html">見学・体験を申し込む</a><a class="btn ghost" href="#homes" style="background:rgba(255,255,255,.92)">ホームを見る</a><a class="btn brown" href="recruit.html">職員に応募する（未経験OK）</a></div></div>
 </div>
 <ul class="chips"><li>印西市内に{len(HOMES)}棟・定員{cap + 9}名</li><li>365日スタッフ常駐</li><li>見学・1泊体験OK</li><li>空き：{e(vac_txt)}</li></ul>
 </div></section>
+<script>{{const w=document.getElementById('hslides'),im=[...w.querySelectorAll('img')],d=document.getElementById('hdots');if(im.length>1){{
+const o=im.map((_,i)=>i);for(let i=o.length-1;i>0;i--){{const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}}
+let k=0;const show=n=>{{k=(n+o.length)%o.length;const t=im[o[k]];t.loading='eager';im.forEach(x=>x.classList.toggle('on',x===t));[...d.children].forEach((b,i)=>b.classList.toggle('on',i===k))}};
+o.forEach((_,i)=>{{const b=document.createElement('span');d.appendChild(b)}});im.forEach(x=>x.style.transition='none');show(0);requestAnimationFrame(()=>requestAnimationFrame(()=>im.forEach(x=>x.style.transition='')));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{{const nx=im[o[(k+1)%o.length]];nx.loading='eager';if(nx.complete)show(k+1);else nx.addEventListener('load',()=>show(k+1),{{once:true}})}},5000)}}}}</script>
 
 <section class="band" id="blog"><div class="wrap">
 <div class="sec-head"><h2>まろんの毎日</h2>{railnav('postRail')}</div>
