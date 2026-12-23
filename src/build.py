@@ -306,6 +306,8 @@ t.forEach(b=>b.addEventListener('click',()=>g.scrollTo({{left:g.clientWidth*b.da
 <div class="field"><label for="f-home">気になるホーム</label><select id="f-home" name="home"><option value="">特になし・おまかせ</option>{opts}<option value="第6（新設）">第6（2027年4月開設予定）</option><option value="サテライト型住居">サテライト型住居</option></select></div>
 <div class="field"><label for="f-date">見学・体験のご希望日時</label><input id="f-date" name="date" placeholder="例：12月の平日午後"></div>
 <div class="field"><label for="f-msg">ご質問・ご要望</label><textarea id="f-msg" name="msg" placeholder="障がいの状況、ご希望の入居時期など、わかる範囲でどうぞ"></textarea></div>
+<div class="hpot" aria-hidden="true"><label>ご記入不要<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="note">※営業・勧誘・広告のご案内はお断りしています。</p>
 <p class="note" id="f-err" role="alert" style="color:#b3261e"></p>
 <button class="btn" type="submit" style="width:100%">この内容で送信する</button>
 </form>
@@ -315,14 +317,14 @@ t.forEach(b=>b.addEventListener('click',()=>g.scrollTo({{left:g.clientWidth*b.da
 <a class="tel" href="tel:{TEL_RAW}" style="color:var(--kuri)">{TEL}</a><p class="note">受付 9:00〜18:00</p>
 <dl class="co" style="color:var(--ink)"><dt>メール</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>FAX</dt><dd>050-3457-9531</dd><dt>所在地</dt><dd>〒270-1318 千葉県印西市小林3357-11</dd><dt>運営</dt><dd>AROXジャパン合同会社</dd></dl></div>
 </div></section>
-<script>{{const F={json.dumps(FORM)};const f=document.getElementById('cform');
+<script>{{const F={json.dumps(FORM)};const f=document.getElementById('cform');const T0=Date.now(),SP=d=>{{const t=[d.get('name'),d.get('msg'),d.get('org')].join(' ');return !!(d.get('website')||Date.now()-T0<4000||(!/[\u3040-\u30ff\u3400-\u9fff]/.test(t)&&/[A-Za-z]{{12,}}/.test(t)))}};
 try{{const h=new URLSearchParams(location.search).get('home');if(h){{const m={{gh1:'第1',gh2:'第2',gh3:'第3',gh4:'第4',gh5:'第5'}}[h];if(m)document.getElementById('f-home').value=m}}}}catch(_){{}}
-f.addEventListener('submit',async ev=>{{ev.preventDefault();const d=new FormData(f),err=document.getElementById('f-err');
+f.addEventListener('submit',async ev=>{{ev.preventDefault();const d=new FormData(f),err=document.getElementById('f-err');if(SP(d)){{f.style.display='none';document.getElementById('done').style.display='block';return}}
 if(!d.get('name').trim()){{err.textContent='お名前を入力してください。';return}}
 if(!d.get('tel').trim()&&!d.get('mail').trim()){{err.textContent='電話番号かメールアドレスのどちらかを入力してください。';return}}
 err.textContent='';
 if(F.action){{const L={{kind:'ご用件',name:'お名前',rel:'ご関係',tel:'電話番号',mail:'メール',home:'気になるホーム',date:'希望日時',msg:'ご質問・ご要望'}};const lines=[];for(const k in L){{const v=d.getAll(k).join('、');if(v)lines.push(L[k]+'：'+v)}}
-const b=new URLSearchParams();b.append(F.kind,'【お問い合わせ】'+(d.get('kind')||''));b.append(F.name,d.get('name'));b.append(F.tel,d.get('tel')||'');b.append(F.body,lines.join('\n'));
+const b=new URLSearchParams();b.append(F.kind,'【お問い合わせ】'+(d.get('kind')||''));b.append(F.name,d.get('name'));b.append(F.tel,d.get('tel')||'');b.append(F.body,lines.join('\\n'));if(F.code)b.append(F.code,F.codeval);
 try{{await fetch(F.action,{{method:'POST',mode:'no-cors',body:b}})}}catch(_){{err.textContent='送信できませんでした。お手数ですがお電話でご連絡ください。';return}}}}
 f.style.display='none';const dn=document.getElementById('done');dn.style.display='block';if(!F.action)dn.insertAdjacentHTML('beforeend','<p class="note">（プレビューのため、実際には送信されていません）</p>');dn.scrollIntoView({{block:'center'}})}});}}</script>"""
     w("contact.html", page("見学・お問い合わせ", "まろんグループホームへの見学・体験利用・入居のご相談はこちらから。お電話（0476-50-2642）でも受け付けています。", body, 0, "contact.html"))
@@ -361,6 +363,8 @@ f.style.display='none';const dn=document.getElementById('done');dn.style.display
 <div class="field"><label for="r-exp">福祉・介護の経験</label><select id="r-exp" name="exp"><option value="">選択してください</option><option>未経験</option><option>1年未満</option><option>1〜3年</option><option>3年以上</option></select></div>
 <div class="field"><label for="r-start">働き始められる時期</label><input id="r-start" name="start" placeholder="例：すぐ／来年1月から"></div>
 <div class="field"><label for="r-msg">志望動機・ご質問など</label><textarea id="r-msg" name="msg" placeholder="面接の希望日時や、気になることがあればどうぞ"></textarea></div>
+<div class="hpot" aria-hidden="true"><label>ご記入不要<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="note">※営業・勧誘・広告のご案内はお断りしています。</p>
 <p class="note" id="r-err" role="alert" style="color:#b3261e"></p>
 <button class="btn" type="submit" style="width:100%">この内容で応募する</button>
 </form>
@@ -371,13 +375,13 @@ f.style.display='none';const dn=document.getElementById('done');dn.style.display
 <a class="tel" href="tel:{TEL_RAW}" style="color:var(--kuri)">{TEL}</a><p class="note">受付 9:00〜18:00</p>
 <dl class="co" style="color:var(--ink)"><dt>メール</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>運営</dt><dd>AROXジャパン合同会社</dd></dl></div>
 </div></section>
-<script>{{const F={json.dumps(RF)};const f=document.getElementById('rform');
-f.addEventListener('submit',async ev=>{{ev.preventDefault();const d=new FormData(f),err=document.getElementById('r-err');
+<script>{{const F={json.dumps(RF)};const f=document.getElementById('rform');const T0=Date.now(),SP=d=>{{const t=[d.get('name'),d.get('msg'),d.get('org')].join(' ');return !!(d.get('website')||Date.now()-T0<4000||(!/[\u3040-\u30ff\u3400-\u9fff]/.test(t)&&/[A-Za-z]{{12,}}/.test(t)))}};
+f.addEventListener('submit',async ev=>{{ev.preventDefault();const d=new FormData(f),err=document.getElementById('r-err');if(SP(d)){{f.style.display='none';document.getElementById('rdone').style.display='block';return}}
 if(!d.get('name').trim()){{err.textContent='お名前を入力してください。';return}}
 if(!d.get('tel').trim()){{err.textContent='電話番号を入力してください。';return}}
 err.textContent='';
 if(F.action){{const L={{kind:'ご用件',name:'お名前',kana:'ふりがな',age:'年齢',tel:'電話番号',mail:'メール',addr:'お住まい',shift:'希望勤務帯',days:'勤務日数',qual:'資格',exp:'経験',start:'開始時期',msg:'志望動機・質問'}};const lines=[];for(const k in L){{const v=d.getAll(k).join('、');if(v)lines.push(L[k]+'：'+v)}}
-const b=new URLSearchParams();b.append(F.kind,'【職員応募】'+(d.get('kind')||''));b.append(F.name,d.get('name'));b.append(F.tel,d.get('tel')||'');b.append(F.body,lines.join('\n'));
+const b=new URLSearchParams();b.append(F.kind,'【職員応募】'+(d.get('kind')||''));b.append(F.name,d.get('name'));b.append(F.tel,d.get('tel')||'');b.append(F.body,lines.join('\\n'));if(F.code)b.append(F.code,F.codeval);
 try{{await fetch(F.action,{{method:'POST',mode:'no-cors',body:b}})}}catch(_){{err.textContent='送信できませんでした。お手数ですがお電話でご連絡ください。';return}}}}
 f.style.display='none';const dn=document.getElementById('rdone');dn.style.display='block';if(!F.action)dn.insertAdjacentHTML('beforeend','<p class="note">（プレビューのため、実際には送信されていません）</p>');dn.scrollIntoView({{block:'center'}})}});}}</script>"""
     w("recruit.html", page("世話人さん（職員）募集", "まろんグループホーム（千葉県印西市）では世話人さん（職員）を随時募集しています。応募フォームまたはお電話でどうぞ。", body, 0, "recruit.html"))
